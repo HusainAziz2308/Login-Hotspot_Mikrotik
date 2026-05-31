@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>MikroTik Hotspot > Status</title>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style type="text/css">
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #333333;
+            --accent-color: #000000;
+            --text-color: #ffffff;
+            --light-text: #999999;
+            --border-radius: 4px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            overflow: hidden;
+        }
+        
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 900px;
+            height: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Left panel with blurred image */
+        .left-panel {
+            flex: 1;
+            background-image: url('img_2473.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+        }
+        
+        .logo-text {
+            position: relative;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 1;
+        }
+        
+        /* Right panel with status info */
+        .right-panel {
+            flex: 1;
+            background-color: #000000;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .status-content {
+            text-align: center;
+        }
+        
+        .status-icon {
+            font-size: 2.5rem;
+            color: #3A7BD5; /* Menggunakan warna biru/putih untuk status */
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+        
+        p {
+            color: var(--light-text);
+            margin-bottom: 25px;
+            font-size: 0.8rem;
+        }
+        
+        .session-info {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .session-info table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0 5px;
+        }
+        
+        .session-info td {
+            padding: 8px 0;
+            color: var(--light-text);
+            font-size: 0.75rem;
+        }
+        
+        .session-info td:first-child {
+            font-weight: 500;
+            color: var(--primary-color);
+            padding-right: 10px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #ffffff;
+            border: none;
+            border-radius: var(--border-radius);
+            color: #000000;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+        
+        button:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--light-text);
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Tautan peringatan advertisement */
+        .advert-link {
+            color: #FF8080;
+            text-decoration: none;
+        }
+        .advert-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive design dengan fix 1:1 mobile */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                max-width: 400px;
+            }
+            
+            .left-panel {
+                display: flex;
+                width: 100%;
+                aspect-ratio: 3 / 2;
+            }
+            
+            .logo-text {
+                font-size: 2.8rem;
+            }
+            
+            .right-panel {
+                padding: 30px 20px;
+                width: 100%;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+    <script language="JavaScript">
+    </script>
+</head>
+
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo-text">HUSAIN</div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="status-content">
+                <div class="status-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                
+                $(if login-by == 'trial')
+                    <h2>WELCOME TRIAL USER</h2>
+                $(elif login-by != 'mac')
+                    <h2>WELCOME $(username)</h2>
+                $(else)
+                    <h2>CONNECTION STATUS</h2>
+                $(endif)
+                
+                <p>Status jaringan Anda saat ini.</p>
+                
+                <div class="session-info">
+                    <table>  
+                        <tr><td>IP Address</td><td>$(ip)</td></tr>
+                        <tr><td>Bytes Up / Down</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+                        
+                        $(if session-time-left)
+                            <tr><td>Connected</td><td>$(uptime)</td></tr>
+                            <tr><td>Time Left</td><td>$(session-time-left)</td></tr>
+                        $(else)
+                            <tr><td>Connected</td><td>$(uptime)</td></tr>
+                        $(endif)
+                        
+                        $(if blocked == 'yes')
+                            <tr><td>Status</td><td><a href="$(link-advert)" target="hotspot_advert" class="advert-link">Advertisement required</a></td></tr>
+                        $(elif refresh-timeout)
+                            <tr><td>Refresh</td><td>$(refresh-timeout)</td></tr>
+                        $(endif)
+                    </table>
+                </div>
+                
+                <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+                    $(if login-by-mac != 'yes')
+                        <button type="submit">LOG OUT</button>
+                    $(endif)
+                </form>
+            </div>
+            
+            <div class="footer">
+                <p><a href="https://www.instagram.com/aziz.husain23">Created By AzizHusain</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
